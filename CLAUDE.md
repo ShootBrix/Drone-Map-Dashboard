@@ -108,3 +108,23 @@ Conventions across all backend modules:
 `npm audit --omit=dev` is clean, so the production bundle is unaffected. **Do not run
 `npm audit fix --force`** — it would downgrade/upgrade the CLI outside the project's supported
 range.
+
+## Progress
+
+- [x] Phase 0-1: Scaffold, models, Alembic, Docker Compose. Migration verified against clean DB.
+- [ ] Phase 2: Pipeline package (app/pipeline/)
+- [ ] Phase 3: API endpoints
+- [ ] Phase 4-6: Angular dashboard, map, filters, pipeline panel
+- [ ] Phase 7-8: Bonuses, README, fresh-clone verification
+
+Deadline: Thursday Aug 6, afternoon.
+
+## Progress
+
+- [x] Phase 0-1: Scaffold, models, Alembic, Docker Compose. Migration verified against clean DB.
+- [ ] Phase 2: Pipeline package (app/pipeline/)
+- [ ] Phase 3: API endpoints
+- [ ] Phase 4-6: Angular dashboard, map, filters, pipeline panel
+- [ ] Phase 7-8: Bonuses, README, fresh-clone verification
+
+Deadline: Thursday Aug 6, afternoon.
