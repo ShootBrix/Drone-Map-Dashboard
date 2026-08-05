@@ -68,7 +68,7 @@
     "altitude_m": 342.0,
     "battery_percent": 74.5,
     "timestamp": "2026-08-01T08:08:00Z",
-    "status": "active",
+    "status": "landed",
     "speed_kmh": 97.5
   },
   {
