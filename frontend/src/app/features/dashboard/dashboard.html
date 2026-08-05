@@ -1,11 +1,43 @@
 <div class="dashboard">
   <header class="dashboard__header">
-    <h1 class="dashboard__title">Drone Activity Map Dashboard</h1>
-    <p class="dashboard__disclaimer">All drone activity shown is simulated — not real drone operations.</p>
+    <div class="dashboard__header-titles">
+      <h1 class="dashboard__title">Drone Activity Map Dashboard</h1>
+      <p class="dashboard__disclaimer">All drone activity shown is simulated — not real drone operations.</p>
+    </div>
+
+    @if (stats(); as s) {
+      <dl class="dashboard__stats">
+        <div class="dashboard__stat">
+          <dt>Total records</dt>
+          <dd>{{ s.total_records }}</dd>
+        </div>
+        <div class="dashboard__stat">
+          <dt>Unique drones</dt>
+          <dd>{{ s.unique_drones }}</dd>
+        </div>
+        <div class="dashboard__stat">
+          <dt>Low battery</dt>
+          <dd>{{ s.low_battery_count }}</dd>
+        </div>
+      </dl>
+    }
   </header>
 
   <aside class="dashboard__sidebar">
-    <!-- Filter panel and pipeline panel are added in a later step. -->
+    <section class="sidebar-card">
+      <h2 class="sidebar-card__title">Filters</h2>
+      <app-filter-panel (filtersChange)="onFiltersChange($event)" />
+    </section>
+
+    <section class="sidebar-card">
+      <h2 class="sidebar-card__title">Pipeline</h2>
+      <app-pipeline-panel
+        [runs]="runs()"
+        [running]="running()"
+        [lastRun]="lastRun()"
+        (runPipeline)="onRunPipeline()"
+      />
+    </section>
   </aside>
 
   <main class="dashboard__map">

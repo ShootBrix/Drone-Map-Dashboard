@@ -1,0 +1,53 @@
+<form [formGroup]="form" class="filter-form">
+  <div class="filter-form__field">
+    <label for="filter-drone-type">Drone type</label>
+    <select id="filter-drone-type" formControlName="drone_type">
+      <option value="">All</option>
+      <option value="Quadcopter">Quadcopter</option>
+      <option value="Fixed Wing">Fixed Wing</option>
+      <option value="VTOL">VTOL</option>
+    </select>
+  </div>
+
+  <div class="filter-form__field">
+    <label for="filter-status">Status</label>
+    <select id="filter-status" formControlName="status">
+      <option value="">All</option>
+      <option value="active">Active</option>
+      <option value="landed">Landed</option>
+      <option value="lost_signal">Lost signal</option>
+    </select>
+  </div>
+
+  <div class="filter-form__field">
+    <label for="filter-operator">Operator ID</label>
+    <input id="filter-operator" type="text" formControlName="operator_id" placeholder="e.g. OP-123" />
+  </div>
+
+  <div class="filter-form__field">
+    <label for="filter-min-battery">Min battery (%)</label>
+    <input id="filter-min-battery" type="number" min="0" max="100" formControlName="min_battery" placeholder="0" />
+  </div>
+
+  <div class="filter-form__field-row">
+    <div class="filter-form__field">
+      <label for="filter-from">From</label>
+      <input id="filter-from" type="date" formControlName="from" />
+    </div>
+    <div class="filter-form__field">
+      <label for="filter-to">To</label>
+      <input id="filter-to" type="date" formControlName="to" />
+    </div>
+  </div>
+
+  @if (dateRangeError()) {
+    <p class="filter-form__error" role="alert">"From" date must be on or before "To" date.</p>
+  }
+
+  <label class="filter-form__checkbox">
+    <input type="checkbox" formControlName="latest_only" />
+    Show latest position per drone
+  </label>
+
+  <button type="button" class="filter-form__clear" (click)="clearFilters()">Clear filters</button>
+</form>

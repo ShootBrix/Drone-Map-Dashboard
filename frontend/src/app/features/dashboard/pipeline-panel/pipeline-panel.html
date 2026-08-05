@@ -1,0 +1,66 @@
+<div class="pipeline-panel">
+  <button type="button" class="pipeline-panel__run" [disabled]="running()" (click)="runPipeline.emit()">
+    {{ running() ? 'Running…' : 'Run Pipeline' }}
+  </button>
+
+  @if (lastRun(); as run) {
+    <div class="pipeline-panel__summary">
+      <div class="pipeline-panel__summary-row">
+        <span class="pipeline-panel__badge" [class]="'pipeline-panel__badge--' + run.status">
+          {{ statusLabel(run.status) }}
+        </span>
+        <span class="pipeline-panel__summary-counts">
+          {{ run.total_records }} total · {{ run.valid_records }} valid · {{ run.invalid_records }} invalid
+        </span>
+      </div>
+
+      @if (run.status === 'failed' && run.error_message) {
+        <p class="pipeline-panel__error" role="alert">{{ run.error_message }}</p>
+      }
+
+      @if (run.invalid_records > 0) {
+        <details class="pipeline-panel__rejections">
+          <summary>{{ run.invalid_records }} invalid record(s) — view rejections</summary>
+          <ul>
+            @for (rejection of run.rejections; track rejection.row_index + '-' + rejection.field) {
+              <li>Row {{ rejection.row_index }} — <strong>{{ rejection.field }}</strong>: {{ rejection.reason }}</li>
+            }
+          </ul>
+        </details>
+      }
+    </div>
+  }
+
+  <div class="pipeline-panel__table-wrap">
+    <table class="pipeline-panel__table">
+      <thead>
+        <tr>
+          <th>Started</th>
+          <th>Status</th>
+          <th>Valid</th>
+          <th>Invalid</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of runs(); track item.id) {
+          <tr>
+            <td>{{ formatStarted(item.started_at) }}</td>
+            <td>
+              <span class="pipeline-panel__badge" [class]="'pipeline-panel__badge--' + item.status">
+                {{ statusLabel(item.status) }}
+              </span>
+            </td>
+            <td>{{ item.valid_records }}</td>
+            <td>{{ item.invalid_records }}</td>
+            <td>{{ formatDuration(item.duration_seconds) }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="pipeline-panel__empty">No pipeline runs yet.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
