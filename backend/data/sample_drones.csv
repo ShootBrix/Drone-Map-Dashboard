@@ -1,0 +1,7 @@
+drone_id,drone_type,operator_id,latitude,longitude,altitude_m,speed_kmh,battery_percent,timestamp,status
+DRONE-20,Quadcopter,OP-123,32.109,34.855,120.5,32.0,91.0,2026-08-01T10:00:00Z,active
+DRONE-20,Quadcopter,OP-123,32.1105,34.8565,121.0,33.5,88.5,2026-08-01T10:05:00Z,active
+DRONE-20,Quadcopter,OP-123,32.112,34.858,119.5,30.0,85.0,2026-08-01T10:10:00Z,landed
+DRONE-21,Fixed Wing,OP-456,31.9,34.75,310.0,90.0,77.0,2026-08-01T10:00:00Z,active
+DRONE-21,Fixed Wing,OP-456,31.905,34.755,312.5,92.0,74.5,2026-08-01T10:05:00Z,active
+DRONE-21,Fixed Wing,OP-456,31.91,34.76,308.0,89.0,72.0,2026-08-01T10:10:00Z,active
