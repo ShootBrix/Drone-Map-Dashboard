@@ -158,22 +158,47 @@ export class MapView implements AfterViewInit, OnDestroy {
     const element = document.createElement('div');
     this.applyMarkerAppearance(element, drone);
 
-    const marker = new Marker({ element }).setLngLat([drone.longitude, drone.latitude]).setPopup(this.createPopup(drone));
+    const marker = new Marker({ element, anchor: 'center' })
+      .setLngLat([drone.longitude, drone.latitude])
+      .setPopup(this.createPopup(drone));
 
-    marker.on('click', () => this.markerClick.emit(drone.drone_id));
+    marker.on('click', () => {
+      // MapLibre doesn't close other markers' popups on its own; without this
+      // an earlier popup stays open while a new one opens on top of it.
+      this.closeOtherPopups(drone.drone_id);
+      this.markerClick.emit(drone.drone_id);
+    });
 
     return marker;
   }
 
+  private closeOtherPopups(exceptDroneId: string): void {
+    for (const [droneId, marker] of this.markers) {
+      if (droneId === exceptDroneId) {
+        continue;
+      }
+      const popup = marker.getPopup();
+      if (popup?.isOpen()) {
+        popup.remove();
+      }
+    }
+  }
+
   private applyMarkerAppearance(element: HTMLElement, drone: DroneRecord): void {
     const isLowBattery = drone.battery_percent < LOW_BATTERY_THRESHOLD;
-    element.className = [
-      'drone-marker',
-      `drone-marker--${drone.status}`,
-      isLowBattery ? 'drone-marker--low-battery' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+
+    // Toggle only our own classes here rather than overwriting `className`
+    // wholesale — MapLibre stamps `maplibregl-marker` and an anchor class
+    // (e.g. `maplibregl-marker-anchor-center`) onto this same element, and
+    // those carry the `position: absolute` / transform-origin rules that
+    // keep the marker pinned to its geographic point. Clobbering them on
+    // every appearance update (e.g. after a filter change or pipeline run)
+    // is what caused markers to drift off their true position.
+    element.classList.add('drone-marker');
+    for (const status of Object.keys(STATUS_LABEL) as DroneStatus[]) {
+      element.classList.toggle(`drone-marker--${status}`, status === drone.status);
+    }
+    element.classList.toggle('drone-marker--low-battery', isLowBattery);
 
     const statusLabel = STATUS_LABEL[drone.status];
     element.title = isLowBattery

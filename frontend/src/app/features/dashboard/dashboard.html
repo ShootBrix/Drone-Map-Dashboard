@@ -59,7 +59,13 @@
     }
 
     @if (!loading() && !error() && drones().length === 0) {
-      <div class="dashboard__overlay dashboard__overlay--empty">No drones match these filters.</div>
+      <div class="dashboard__overlay dashboard__overlay--empty">
+        @if ((stats()?.total_records ?? 0) === 0) {
+          No drone data yet. Click "Run Pipeline" in the sidebar to load sample telemetry.
+        } @else {
+          No drones match these filters.
+        }
+      </div>
     }
   </main>
 </div>
